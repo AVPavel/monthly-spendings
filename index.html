@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Monthly Spendings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Monthly Spendings</h1>
+    <label>Month <input type="month" id="month"></label>
+  </header>
+
+  <p id="warning" role="alert" hidden></p>
+
+  <section class="totals" aria-live="polite">
+    <div><span>Subscriptions</span><strong id="total-subs"></strong></div>
+    <div><span>House expenses</span><strong id="total-house"></strong></div>
+    <div><span>Shopping</span><strong id="total-shop"></strong></div>
+    <div class="grand"><span>Total for the month</span><strong id="total-all"></strong></div>
+  </section>
+
+  <section>
+    <h2>Subscriptions</h2>
+    <p class="hint">Only rows ticked Active count towards the total.</p>
+    <table>
+      <thead><tr><th>Active</th><th>Name</th><th>Price (RON)</th><th>Day charged</th><th></th></tr></thead>
+      <tbody id="subs"></tbody>
+    </table>
+    <button type="button" data-add="subs">Add subscription</button>
+  </section>
+
+  <section>
+    <h2>House expenses</h2>
+    <table>
+      <thead><tr><th>Active</th><th>Bill</th><th>Amount (RON)</th><th>Day charged</th><th></th></tr></thead>
+      <tbody id="house"></tbody>
+    </table>
+    <button type="button" data-add="house">Add bill</button>
+  </section>
+
+  <section>
+    <h2>Shopping</h2>
+    <p class="hint">One row per trip. Only trips dated in the chosen month are shown and added up.</p>
+    <table>
+      <thead><tr><th>Date</th><th>Shop</th><th>Amount (RON)</th><th>Notes</th><th></th></tr></thead>
+      <tbody id="shop"></tbody>
+    </table>
+    <button type="button" data-add="shop">Add shopping trip</button>
+  </section>
+
+  <footer>
+    <p>Your numbers are saved only in this browser. Nothing is sent anywhere. Export a backup now and then, or to move to another device.</p>
+    <button type="button" id="export">Export backup</button>
+    <label class="button">Import backup<input type="file" id="import" accept=".json,application/json" hidden></label>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
